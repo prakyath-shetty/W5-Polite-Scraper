@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "url": "https://books.toscrape.com/catalogue/this-does-not-exist_9999/index.html",
+    "error": "No validated record found",
+    "status": null
+  }
+]

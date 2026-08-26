@@ -1,0 +1,10 @@
+{
+  "started_at": "2026-08-26T09:51:35.796Z",
+  "finished_at": "2026-08-26T09:52:11.830Z",
+  "duration_ms": 36034,
+  "pages_fetched": 60,
+  "cache_hits": 60,
+  "valid_records": 60,
+  "invalid_records": 1,
+  "failed_pages": 0
+}
