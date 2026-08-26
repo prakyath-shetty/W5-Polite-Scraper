@@ -26,7 +26,9 @@ async function fetchWithTimeout(url) {
     });
 
     if (response.status !== 200) {
-      throw new Error(`Unexpected HTTP status ${response.status} for ${url}`);
+      throw new Error(
+        `Unexpected HTTP status ${response.status} for ${url}`
+      );
     }
 
     return await response.text();
@@ -53,7 +55,10 @@ async function getPage(pageNumber) {
     // Cache does not exist, so fetch it.
   }
 
-  const url = new URL(`catalogue/page-${pageNumber}.html`, BASE_URL);
+  const url = new URL(
+    `catalogue/page-${pageNumber}.html`,
+    BASE_URL
+  );
 
   console.log(`Fetching catalogue page ${pageNumber}...`);
 
@@ -61,20 +66,30 @@ async function getPage(pageNumber) {
 
   await fs.writeFile(cacheFile, html, "utf8");
 
-  console.log(`Catalogue page ${pageNumber} fetched and cached.`);
+  console.log(
+    `Catalogue page ${pageNumber} fetched and cached.`
+  );
 
   return html;
 }
 
-function extractBookUrls(html) {
+function extractBookUrls(html, pageNumber) {
   const $ = cheerio.load(html);
   const urls = [];
+
+  const pageUrl =
+    pageNumber === 1
+      ? BASE_URL
+      : new URL(
+          `catalogue/page-${pageNumber}.html`,
+          BASE_URL
+        ).href;
 
   $("article.product_pod h3 a").each((_, element) => {
     const href = $(element).attr("href");
 
     if (href) {
-      const absoluteUrl = new URL(href, BASE_URL).href;
+      const absoluteUrl = new URL(href, pageUrl).href;
       urls.push(absoluteUrl);
     }
   });
@@ -89,9 +104,12 @@ async function main() {
 
   for (let page = 1; page <= 3; page++) {
     const html = await getPage(page);
-    const urls = extractBookUrls(html);
 
-    console.log(`Page ${page}: found ${urls.length} book URLs.`);
+    const urls = extractBookUrls(html, page);
+
+    console.log(
+      `Page ${page}: found ${urls.length} book URLs.`
+    );
 
     allUrls.push(...urls);
   }
@@ -113,7 +131,9 @@ async function main() {
     "utf8"
   );
 
-  console.log(`Saved ${uniqueUrls.length} URLs to ${OUTPUT_FILE}`);
+  console.log(
+    `Saved ${uniqueUrls.length} URLs to ${OUTPUT_FILE}`
+  );
 }
 
 main().catch((error) => {
